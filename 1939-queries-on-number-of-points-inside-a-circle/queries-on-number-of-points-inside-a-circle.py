@@ -1,0 +1,17 @@
+class Solution:
+    def countPoints(self, points: List[List[int]], queries: List[List[int]]) -> List[int]:
+
+        ans = []
+
+        for x, y, r in queries:
+            count = 0
+
+            for px, py in points:
+                distance = (px - x)**2 + (py - y)**2
+
+                if distance <= r**2:
+                    count += 1
+
+            ans.append(count)
+
+        return ans
