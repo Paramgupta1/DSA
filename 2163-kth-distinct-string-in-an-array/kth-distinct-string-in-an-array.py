@@ -1,12 +1,14 @@
 class Solution:
     def kthDistinct(self, arr: list[str], k: int) -> str:
-        li = []
+        freq = {}
 
         for i in arr:
-            if arr.count(i) == 1:
-                li.append(i)
+            freq[i] = freq.get(i, 0) + 1
 
-        if len(li) < k:
-            return ""
+        for i in arr:
+            if freq[i] == 1:
+                k -= 1
+                if k == 0:
+                    return i
 
-        return li[k-1]
+        return ""
